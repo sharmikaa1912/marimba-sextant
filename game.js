@@ -848,6 +848,11 @@ function drawHUD() {
   text(`Lives ${"◆".repeat(state.lives)}`, 480, 58, 18, COLORS.red);
   text(`Time ${Math.max(0, Math.ceil(level.time))}s`, 690, 28, 18, COLORS.white);
   text(`Adjust ${level.adjustments < 999 ? `${state.adjustments}/${level.adjustments}` : "∞"}`, 690, 58, 16, COLORS.cyan);
+  const alignedNodes = level.nodes.filter(node =>
+    Math.abs(node.pitch - node.targetPitch) < 25 &&
+    Math.abs(normalizeAngle(node.angle - node.target)) < 0.23
+  ).length;
+  text(`Nodes ${alignedNodes}/${level.nodes.length}`, 830, 58, 16, COLORS.cyan);
   text(networkAligned() ? "Route aligned" : "Alignment incomplete", 930, 28, 17, networkAligned() ? COLORS.green : "rgba(245,241,220,.55)");
   text(level.tutorial, 930, 58, 13, "rgba(245,241,220,.75)");
 
