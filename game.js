@@ -342,6 +342,12 @@ function update(dt) {
   state.hitCooldown = Math.max(0, state.hitCooldown - dt);
   state.noise = Math.max(0, state.noise - dt * 0.35);
 
+  for (const dampener of level.dampeners) {
+    if (dampenerActive(dampener) && dist(level.player, dampener) < dampener.r + 24) {
+      state.noise = Math.max(0, state.noise - dt * 1.8);
+    }
+  }
+
   const speed = 190;
   let dx = 0, dy = 0;
   if (state.keys.arrowleft || state.keys.a) dx--;
