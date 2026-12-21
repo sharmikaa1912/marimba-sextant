@@ -593,6 +593,16 @@ function drawGame() {
   if (state.lost) drawLoss();
   if (state.level === 1 && state.elapsed < 8) drawFirstResonanceCallout();
   if (state.level === 4 && state.elapsed < 8) drawSentinelCallout();
+  if (state.level === 5 && state.elapsed < 8) drawMasterCallout();
+}
+
+function drawMasterCallout() {
+  ctx.save();
+  ctx.fillStyle = "rgba(4,16,25,.86)";
+  roundRect(390, 620, 500, 48, 12);
+  ctx.fill();
+  text("Master route: align all six nodes without waking the sentries.", 640, 644, 15, COLORS.gold);
+  ctx.restore();
 }
 
 function drawSentinelCallout() {
