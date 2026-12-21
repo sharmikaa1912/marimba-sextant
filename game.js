@@ -768,6 +768,13 @@ function dampenerActive(d) {
 function drawSentries() {
   for (const s of level.sentries) {
     ctx.save();
+    ctx.globalAlpha = .10 + s.wake * .20;
+    ctx.fillStyle = s.wake > .35 ? COLORS.red : COLORS.cyan;
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.arc(s.x, s.y, 95, s.angle - .30, s.angle + .30);
+    ctx.closePath();
+    ctx.fill();
     ctx.translate(s.x, s.y);
     ctx.rotate(s.angle);
     ctx.fillStyle = s.wake > .35 ? COLORS.red : "#d8c28a";
