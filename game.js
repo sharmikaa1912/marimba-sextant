@@ -592,6 +592,16 @@ function drawGame() {
   if (state.won) drawWin();
   if (state.lost) drawLoss();
   if (state.level === 1 && state.elapsed < 8) drawFirstResonanceCallout();
+  if (state.level === 4 && state.elapsed < 8) drawSentinelCallout();
+}
+
+function drawSentinelCallout() {
+  ctx.save();
+  ctx.fillStyle = "rgba(4,16,25,.86)";
+  roundRect(390, 620, 500, 48, 12);
+  ctx.fill();
+  text("Stay quiet near dampeners. Watch the sentry patrol cones.", 640, 644, 15, COLORS.cyan);
+  ctx.restore();
 }
 
 function drawFirstResonanceCallout() {
