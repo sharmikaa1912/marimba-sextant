@@ -39,3 +39,10 @@ html, body {
 @media (max-aspect-ratio: 16/9) {
   #app { align-items: center; }
 }
+
+@media (max-width: 800px) {
+  #game {
+    width: 100vw;
+    height: 56.25vw;
+  }
+}
