@@ -384,6 +384,7 @@ function update(dt) {
   const aligned = networkAligned();
   if (aligned) {
     state.score += dt * 20;
+    if (state.level === 3) state.score += dt * 5;
     if (dist(level.player, level.goal) < level.goal.r + 24) winLevel();
   }
 }
