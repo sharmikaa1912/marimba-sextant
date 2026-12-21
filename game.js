@@ -357,6 +357,9 @@ function update(dt) {
     shoal.y = shoal.ay + Math.cos(state.elapsed * shoal.speed) * shoal.sy;
     if (state.hitCooldown <= 0 && dist(level.player, shoal) < 40 + shoal.r) {
       loseLife("Shoal collision");
+      for (let i = 0; i < 12; i++) {
+        state.particles.push({ x: shoal.x, y: shoal.y, vx: (Math.random() - .5) * 180, vy: (Math.random() - .5) * 180, life: 1, color: COLORS.red });
+      }
       state.hitCooldown = 1.5;
     }
   }
