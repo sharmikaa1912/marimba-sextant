@@ -581,6 +581,18 @@ function drawGame() {
   if (state.paused) drawPause();
   if (state.won) drawWin();
   if (state.lost) drawLoss();
+  if (state.level === 1 && state.elapsed < 8) drawFirstResonanceCallout();
+}
+
+function drawFirstResonanceCallout() {
+  ctx.save();
+  ctx.fillStyle = "rgba(4,16,25,.82)";
+  roundRect(390, 620, 500, 48, 12);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(246,200,95,.55)";
+  ctx.stroke();
+  text("Tune B to 520 Hz, then align its mirror with the goal.", 640, 644, 16, COLORS.gold);
+  ctx.restore();
 }
 
 function drawLane() {
