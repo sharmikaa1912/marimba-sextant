@@ -1,0 +1,41 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  --gold: #f6c85f;
+  --cyan: #66d9ef;
+  --navy: #071827;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 20%, #123955 0%, #071827 65%, #040b12 100%);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 1280px;
+  max-height: 720px;
+  object-fit: contain;
+  background: #071827;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .55);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+@media (max-aspect-ratio: 16/9) {
+  #app { align-items: center; }
+}
