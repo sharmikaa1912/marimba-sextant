@@ -183,6 +183,12 @@ canvas.addEventListener("mousedown", e => {
   handleClick();
 });
 canvas.addEventListener("mouseup", () => { state.pointer.down = false; });
+canvas.addEventListener("wheel", e => {
+  if (state.screen === "play") {
+    e.preventDefault();
+    adjustPitch(e.deltaY < 0 ? 20 : -20);
+  }
+}, { passive: false });
 canvas.addEventListener("touchstart", e => {
   e.preventEvent?.();
   const touch = e.changedTouches[0];
