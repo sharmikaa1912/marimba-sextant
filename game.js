@@ -196,7 +196,7 @@ canvas.addEventListener("wheel", e => {
   }
 }, { passive: false });
 canvas.addEventListener("touchstart", e => {
-  e.preventEvent?.();
+  e.preventDefault();
   const touch = e.changedTouches[0];
   resizePointer(touch);
   state.pointer.down = true;
@@ -317,6 +317,7 @@ function handleClick() {
     }
     if (state.lost) {
       if (pointInBox(p, 470, 500, 340, 54)) startLevel(state.level);
+      if (pointInBox(p, 470, 564, 340, 54)) state.screen = "menu";
       return;
     }
     for (const node of level.nodes) {
