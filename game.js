@@ -154,6 +154,13 @@ let audioCtx = null;
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!window.__marimbaAmbience) {
+    window.__marimbaAmbience = setInterval(() => {
+      if (state.screen === "play" && !state.paused && state.music && !state.muted) {
+        tone([220, 261, 293, 329][Math.floor(state.elapsed) % 4], 0.42, 0.018, "sine");
+      }
+    }, 1800);
+  }
 }
 
 function tone(frequency, duration = 0.12, volume = 0.08, type = "sine") {
