@@ -26,12 +26,11 @@ const progress = loadProgress();
 
 function loadProgress() {
   try {
-    return JSON.parse(localStorage.getItem("marimbaSextantProgress")) || {
-      unlocked: 1, scores: [0, 0, 0, 0, 0], completed: []
-    };
+    const saved = JSON.parse(localStorage.getItem("marimbaSextantProgress"));
+    if (saved && Array.isArray(saved.scores) && saved.scores.length === 5) return saved;
   } catch (_) {
-    return { unlocked: 1, scores: [0, 0, 0, 0, 0], completed: [] };
   }
+  return { unlocked: 1, scores: [0, 0, 0, 0, 0], completed: [] };
 }
 
 function saveProgress() {
